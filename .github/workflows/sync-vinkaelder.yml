@@ -1,0 +1,43 @@
+name: Synkroniser Vinkaelder
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 3 * * *'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: vinkaelder-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Hent repository
+        uses: actions/checkout@v4
+      - name: Installer Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - name: Installer pakker
+        run: pip install -r requirements.txt
+      - name: Hent Excel og byg Vinkaelder
+        env:
+          MS_REFRESH_TOKEN: ${{ secrets.MS_REFRESH_TOKEN }}
+        run: python sync_vinkaelder.py
+      - name: Gem kun reelle aendringer
+        run: |
+          rm -f VINKARTOTEK.xlsx
+          git config user.name "Vinkaelder Sync"
+          git config user.email "actions@users.noreply.github.com"
+          git add index.html
+          if git diff --cached --quiet; then
+            echo "Ingen aendringer i vinkartoteket."
+          else
+            git commit -m "Automatisk opdatering af Vinkaelder"
+            git push
+          fi
