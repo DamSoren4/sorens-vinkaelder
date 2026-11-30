@@ -10,7 +10,7 @@ CLIENT_ID = "227717bb-0901-4692-b993-a98ff4e40a7b"
 DRIVE_ID = "B4BE01C40AF4F776"
 ITEM_ID = "B4BE01C40AF4F776!saf743bd8c6974975b25dcc63f5e3ddad"
 SCOPES = "Files.Read offline_access"
-TOKEN_URL = "https://login.microsoftonline.com/common/oauth2/v2.0/token"
+TOKEN_URL = "https://login.microsoftonline.com/consumers/oauth2/v2.0/token"
 GRAPH_CONTENT = f"https://graph.microsoft.com/v1.0/drives/{DRIVE_ID}/items/{ITEM_ID}/content"
 COUNTRIES = {
     "FRANKRIG":"Frankrig","ITALIEN":"Italien","SPANIEN":"Spanien","TYSKLAND":"Tyskland",
