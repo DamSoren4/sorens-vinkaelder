@@ -2,7 +2,7 @@
 import os, re, json, base64, hashlib
 from io import BytesIO
 from pathlib import Path
-import requests
+import requests s
 from PIL import Image
 from openpyxl import load_workbook
 
